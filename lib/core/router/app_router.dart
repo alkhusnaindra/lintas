@@ -8,6 +8,9 @@ import 'package:lintas/features/profile/presentation/pages/edit_profile_page.dar
 import 'package:lintas/features/main/presentation/pages/main_wrapper.dart';
 import 'package:lintas/features/notification/presentation/pages/notification_page.dart';
 import 'package:lintas/features/profile/presentation/pages/profile_page.dart';
+import 'package:lintas/features/profile/presentation/pages/privacy_security_page.dart';
+import 'package:lintas/features/profile/presentation/pages/change_password_page.dart';
+import 'package:lintas/features/profile/presentation/pages/help_support_page.dart';
 import 'package:lintas/features/save/presentation/pages/save_page.dart';
 import 'package:lintas/features/search/presentation/pages/search_page.dart';
 import 'package:lintas/features/splash/presentation/pages/splash_page.dart';
@@ -76,6 +79,18 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/register',
       builder: (context, state) => const RegisterPage(),
+    ),
+    GoRoute(
+      path: '/privacy-security',
+      builder: (context, state) => const PrivacySecurityPage(),
+    ),
+    GoRoute(
+      path: '/change-password',
+      builder: (context, state) => const ChangePasswordPage(),
+    ),
+    GoRoute(
+      path: '/help-support',
+      builder: (context, state) => const HelpSupportPage(),
     ),
   ],
 );

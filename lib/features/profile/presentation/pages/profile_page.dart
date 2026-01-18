@@ -129,8 +129,13 @@ class ProfilePage extends StatelessWidget {
               _SettingsItem(
                 icon: Icons.lock_outline,
                 title: 'Privacy & Security',
+                onTap: () => context.push('/privacy-security'),
               ),
-              _SettingsItem(icon: Icons.help_outline, title: 'Help & Support'),
+              _SettingsItem(
+                icon: Icons.help_outline,
+                title: 'Help & Support',
+                onTap: () => context.push('/help-support'),
+              ),
 
               const SizedBox(height: 32),
               TextButton(
@@ -192,6 +197,7 @@ class _SettingsItem extends StatelessWidget {
   final bool hasSwitch;
   final bool value;
   final ValueChanged<bool>? onChanged;
+  final VoidCallback? onTap;
 
   const _SettingsItem({
     required this.icon,
@@ -199,15 +205,15 @@ class _SettingsItem extends StatelessWidget {
     this.hasSwitch = false,
     this.value = false,
     this.onChanged,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor, // Use theme color
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           if (Theme.of(context).brightness == Brightness.light)
@@ -218,32 +224,43 @@ class _SettingsItem extends StatelessWidget {
             ),
         ],
       ),
-      child: Row(
-        children: [
-          Icon(
-            icon,
-            color: Theme.of(context).iconTheme.color ?? Colors.black87,
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              title,
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+      child: InkWell(
+        onTap: hasSwitch ? () => onChanged?.call(!value) : onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Icon(
+                icon,
+                color: Theme.of(context).iconTheme.color ?? Colors.black87,
               ),
-            ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  title,
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
+                  ),
+                ),
+              ),
+              if (hasSwitch)
+                Switch(
+                  value: value,
+                  onChanged: onChanged,
+                  activeColor: const Color(0xFFFF3A44),
+                )
+              else
+                const Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16,
+                  color: Colors.grey,
+                ),
+            ],
           ),
-          if (hasSwitch)
-            Switch(
-              value: value,
-              onChanged: onChanged,
-              activeColor: const Color(0xFFFF3A44),
-            )
-          else
-            Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
-        ],
+        ),
       ),
     );
   }
